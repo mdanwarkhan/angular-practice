@@ -1,0 +1,70 @@
+<h2>Dashboard Overview</h2>
+
+<!-- Summary Cards Grid -->
+<div class="dashboard-summary-cards">
+  <a [routerLink]="'/clients'" class="summary-card-link">
+    <mat-card>
+      <mat-card-title>🧑‍⚖️ Total Clients</mat-card-title>
+      <mat-card-content>
+        <p class="stat-value">{{ totalClients }}</p>
+      </mat-card-content>
+    </mat-card>
+  </a>
+
+  <a [routerLink]="'/cases'" class="summary-card-link">
+    <mat-card>
+      <mat-card-title>⚖️ Total Cases</mat-card-title>
+      <mat-card-content>
+        <p class="stat-value">{{ totalCases }}</p>
+      </mat-card-content>
+    </mat-card>
+  </a>
+
+  <a [routerLink]="'/calendar'" class="summary-card-link">
+    <mat-card>
+      <mat-card-title>📅 Upcoming Court Dates</mat-card-title>
+      <mat-card-content>
+        <p class="stat-value">{{ upcomingCourtDates }}</p>
+      </mat-card-content>
+    </mat-card>
+  </a>
+
+  <a [routerLink]="'/notifications'" class="summary-card-link">
+    <mat-card>
+      <mat-card-title>🔔 Unread Notifications</mat-card-title>
+      <mat-card-content>
+        <p class="stat-value">{{ unreadNotifications }}</p>
+      </mat-card-content>
+    </mat-card>
+  </a>
+</div>
+
+<!-- Charts Row -->
+<div class="dashboard-charts">
+  <div class="chart-card">
+    <h3>Case Status</h3>
+    <apx-chart
+      [series]="pieChartSeries"
+      [chart]="{ type: 'pie' }"
+      [labels]="pieChartLabels">
+    </apx-chart>
+  </div>
+
+  <div class="chart-card">
+    <h3>Cases per Month</h3>
+    <apx-chart
+      [series]="barChartSeries"
+      [chart]="{ type: 'bar' }"
+      [xaxis]="barChartXaxis">
+    </apx-chart>
+  </div>
+
+  <div class="chart-card">
+    <h3>Client Growth</h3>
+    <apx-chart
+      [series]="lineChartSeries"
+      [chart]="{ type: 'line' }"
+      [xaxis]="lineChartXaxis">
+    </apx-chart>
+  </div>
+</div>

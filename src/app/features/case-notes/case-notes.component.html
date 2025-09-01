@@ -1,0 +1,43 @@
+<mat-card style="margin-bottom: 1rem;">
+  <h3>Add Case Note</h3>
+
+  <mat-form-field appearance="fill" style="width: 100%;">
+    <mat-label>Note</mat-label>
+    <textarea
+      matInput
+      [(ngModel)]="noteText"
+      placeholder="Type or use mic to speak..."
+      rows="4"
+    ></textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" style="width: 100%;">
+    <mat-label>Type</mat-label>
+    <mat-select [(ngModel)]="noteType">
+      <mat-option value="update">Update</mat-option>
+      <mat-option value="meeting">Meeting</mat-option>
+      <mat-option value="filing">Filing</mat-option>
+      <mat-option value="misc">Misc</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <div style="display: flex; gap: 1rem;">
+    <button mat-raised-button color="primary" (click)="addNote()">
+      Save Note
+    </button>
+
+    <button mat-stroked-button color="accent" (click)="toggleRecording()">
+      {{ isRecording ? 'Stop Recording' : '🎤 Start Voice Input' }}
+    </button>
+  </div>
+</mat-card>
+
+<!-- Notes History -->
+<h3>Case Notes History</h3>
+<mat-card *ngFor="let note of caseNotes" style="margin-bottom: 1rem;">
+  <div style="display: flex; justify-content: space-between;">
+    <div><strong>{{ note.author }}</strong> - <em>{{ note.type }}</em></div>
+    <div>{{ note.date | date: 'short' }}</div>
+  </div>
+  <p style="margin-top: 0.5rem;">{{ note.content }}</p>
+</mat-card>

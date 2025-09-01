@@ -1,0 +1,73 @@
+<h2>Client: {{ client.name }}</h2>
+
+<!-- Basic Info Card -->
+<mat-card class="mb-3">
+  <mat-card-title>👤 Basic Information</mat-card-title>
+  <mat-card-content>
+    <p><strong>Email:</strong> {{ client.email }}</p>
+    <p><strong>Phone:</strong> {{ client.phone }}</p>
+    <p><strong>Address:</strong> {{ client.address }}</p>
+    <p><strong>Client Type:</strong> {{ client.type }}</p>
+    <p><strong>Joined:</strong> {{ client.createdAt | date }}</p>
+  </mat-card-content>
+</mat-card>
+
+<!-- Tabs -->
+<mat-tab-group>
+
+  <!-- Case History -->
+  <mat-tab label="📂 Cases">
+    <mat-list>
+      <mat-list-item *ngFor="let caseItem of clientCases">
+        <b>{{ caseItem.title }}</b> — {{ caseItem.status }}
+        <span style="margin-left:auto;">📅 {{ caseItem.nextHearing | date }}</span>
+      </mat-list-item>
+    </mat-list>
+  </mat-tab>
+
+  <!-- Notes -->
+  <mat-tab label="📝 Notes">
+    <mat-list>
+      <mat-list-item *ngFor="let note of notes">
+        <b>{{ note.date | date:'mediumDate' }}</b>: {{ note.text }}
+      </mat-list-item>
+    </mat-list>
+    <button mat-stroked-button color="primary" (click)="addNote()">Add Note</button>
+  </mat-tab>
+
+  <!-- Calendar -->
+  <mat-tab label="📅 Upcoming">
+    <ul>
+      <li *ngFor="let date of upcomingDates">
+        {{ date.title }} — {{ date.date | date:'shortDate' }}
+      </li>
+    </ul>
+  </mat-tab>
+
+  <!-- Billing -->
+  <mat-tab label="💰 Billing">
+    <p><strong>Total Invoiced:</strong> ₹{{ billing.total }}</p>
+    <p><strong>Pending:</strong> ₹{{ billing.pending }}</p>
+    <button mat-button>View Full Billing</button>
+  </mat-tab>
+
+  <!-- Documents -->
+  <mat-tab label="📎 Documents">
+    <mat-list>
+      <mat-list-item *ngFor="let doc of documents">
+        {{ doc.name }} ({{ doc.type }}) — {{ doc.uploadedAt | date }}
+      </mat-list-item>
+    </mat-list>
+    <button mat-button (click)="uploadDocument()">Upload Document</button>
+  </mat-tab>
+
+  <!-- Activity -->
+  <mat-tab label="📜 Activity">
+    <mat-list>
+      <mat-list-item *ngFor="let log of activityLog">
+        {{ log.date | date:'short' }} — {{ log.action }}
+      </mat-list-item>
+    </mat-list>
+  </mat-tab>
+
+</mat-tab-group>

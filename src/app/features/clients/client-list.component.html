@@ -1,0 +1,11 @@
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+  <h2>Clients</h2>
+  <button mat-raised-button color="primary" (click)="openAddClientDialog()">+ Add Client</button>
+</div>
+
+<mat-list>
+  <mat-list-item *ngFor="let client of clients">
+    <a [routerLink]="['/clients', client.id]">{{ client.name }}</a>
+    <span style="margin-left:auto;">{{ client.email }}</span>
+  </mat-list-item>
+</mat-list>

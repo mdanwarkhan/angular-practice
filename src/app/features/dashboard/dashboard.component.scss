@@ -1,0 +1,55 @@
+/* --- Summary Cards Section --- */
+.dashboard-summary-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.summary-card-link {
+  flex: 1 1 200px;
+  text-decoration: none;
+}
+
+mat-card {
+  cursor: pointer;
+  padding: 1rem;
+  text-align: center;
+  height: 100%;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* --- Charts Section --- */
+.dashboard-charts {
+  display: flex;
+  flex-wrap: wrap; // allows wrapping on small screens
+//   gap: 2rem;
+//   justify-content: space-between;
+}
+
+/* Chart card layout */
+.chart-card {
+  flex: 1 1 30%;
+  max-width: 32%;
+}
+
+/* Responsive: Stack charts on small screens */
+@media screen and (max-width: 1024px) {
+  .chart-card {
+    flex: 1 1 48%;
+    max-width: 48%;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .chart-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
